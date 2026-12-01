@@ -1,0 +1,7 @@
+{
+  "luci-app-tbot-wrt": {
+    "description": "Telegram bot configuration and management",
+    "read": { "ubus": { "luci.tbot-wrt": [ "load", "status" ] } },
+    "write": { "ubus": { "luci.tbot-wrt": [ "save", "script", "test_script", "generate", "service" ] } }
+  }
+}

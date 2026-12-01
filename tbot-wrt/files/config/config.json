@@ -1,0 +1,26 @@
+{
+  "telegram": {
+    "token": "PASTE_TOKEN_FROM_BOTFATHER_HERE",
+    "allowed_user_ids": [123456789],
+    "poll_timeout_seconds": 30,
+    "help_text": "Choose an option below.\n\n/start - Show the menu\n/help - Show help\n/version - Show version\n/auth - Send your authenticator code in the next message\n/lock - Lock access\n\nAuthentication lasts 5 minutes.",
+    "two_factor_users": [
+      {
+        "user_id": 123456789,
+        "secret": "REPLACEWITHUNIQUEBASE32KEYAAAAAA"
+      }
+    ]
+  },
+  "notifications": {
+    "chat_ids": [123456789],
+    "socket_path": "/tmp/tbot-wrt.sock",
+    "http": {
+      "enabled": false,
+      "listen_address": "127.0.0.1",
+      "port": 8088,
+      "username": "",
+      "password": ""
+    }
+  },
+  "commands_file": "commands.json"
+}

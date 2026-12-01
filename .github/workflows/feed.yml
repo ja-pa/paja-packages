@@ -1,0 +1,84 @@
+name: Build Omnia feed
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [mediawrt, pauseproxy, saltstack-wrt, tbot-wrt]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install SDK prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential gawk libncurses-dev libssl-dev rsync unzip zstd python3-venv
+      - name: Build IPKs
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: ./build.sh "$PROJECT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: omnia-${{ matrix.project }}
+          path: out/*.ipk
+          if-no-files-found: error
+
+  index:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: omnia-*
+          merge-multiple: true
+          path: out
+      - run: python3 ci/index.py out site
+      - name: Install pinned OpenWrt usign
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        run: |
+          git init -q "$RUNNER_TEMP/usign"
+          git -C "$RUNNER_TEMP/usign" fetch --depth=1 https://github.com/openwrt/usign.git c4c72b1b07945ee192361dc751291a7c98d6adcd
+          git -C "$RUNNER_TEMP/usign" checkout -q --detach FETCH_HEAD
+          cmake -S "$RUNNER_TEMP/usign" -B "$RUNNER_TEMP/usign-build" -DUSE_LIBUBOX=OFF
+          cmake --build "$RUNNER_TEMP/usign-build"
+          echo "$RUNNER_TEMP/usign-build" >> "$GITHUB_PATH"
+      - name: Sign and verify feed
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        env:
+          FEED_PRIVATE_KEY: ${{ secrets.FEED_PRIVATE_KEY }}
+          FEED_PUBLIC_KEY: ${{ vars.FEED_PUBLIC_KEY }}
+        run: bash ci/sign.sh site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+        with:
+          path: site
+
+  deploy:
+    needs: index
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish signed feed
+        id: deploy
+        uses: actions/deploy-pages@v4

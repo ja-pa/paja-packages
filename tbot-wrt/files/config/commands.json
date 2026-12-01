@@ -1,0 +1,44 @@
+{
+  "commands": [
+    {
+      "name": "status",
+      "enabled": true,
+      "description": "System status",
+      "button": {
+        "text": "📊 Status",
+        "row": 0
+      },
+      "script": "scripts/status.sh"
+    },
+    {
+      "name": "leases",
+      "enabled": true,
+      "description": "Active DHCP leases",
+      "button": {
+        "text": "📋 DHCP",
+        "row": 0
+      },
+      "script": "scripts/leases.sh"
+    },
+    {
+      "name": "home",
+      "enabled": true,
+      "description": "Who is home",
+      "button": {
+        "text": "🏠 Who is home",
+        "row": 1
+      },
+      "script": "scripts/home.sh"
+    },
+    {
+      "name": "wifi",
+      "enabled": true,
+      "description": "Connected Wi-Fi devices",
+      "button": {
+        "text": "📶 Wi-Fi",
+        "row": 1
+      },
+      "script": "scripts/wifi.sh"
+    }
+  ]
+}

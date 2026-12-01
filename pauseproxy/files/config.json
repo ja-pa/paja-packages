@@ -1,0 +1,16 @@
+{
+  "proxy_addr": "192.168.1.1:9080",
+  "pac_addr": "192.168.1.1:9082",
+  "admin_addr": "192.168.1.1:9083",
+  "advertised_proxy": "192.168.1.1:9080",
+  "admin_url": "http://192.168.1.1:9083",
+  "admin_password": "",
+  "ca_dir": "/etc/pauseproxy/ca",
+  "sites_file": "/etc/pauseproxy/sites.json",
+  "timezone": "Europe/Prague",
+  "hosts": ["x.com"],
+  "users": {"192.168.1.1": "local", "127.0.0.1": "local", "::1": "local"},
+  "daily_limit_seconds": 120,
+  "warning_seconds": 30,
+  "blocked_hours": []
+}

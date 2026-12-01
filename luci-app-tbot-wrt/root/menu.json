@@ -1,0 +1,8 @@
+{
+  "admin/services/tbot-wrt": {
+    "title": "Telegram bot",
+    "order": 60,
+    "action": { "type": "view", "path": "tbot-wrt" },
+    "depends": { "acl": [ "luci-app-tbot-wrt" ] }
+  }
+}

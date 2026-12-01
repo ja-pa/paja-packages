@@ -1,0 +1,14 @@
+#!/bin/sh
+# rpcd passes the JSON request on stdin. Never interpolate its values into a shell.
+case "$1" in
+    list)
+        echo '{"load":{},"save":{"request":{}},"script":{"command":"","revision":""},"test_script":{"command":"","revision":""},"generate":{"user_id":""},"status":{},"service":{"action":""}}'
+        ;;
+    call)
+        case "$2" in
+            load|save|script|test_script|generate|status|service) exec /usr/libexec/tbot-wrt-admin "$2" ;;
+            *) echo '{"ok":false,"error":"RPC method not allowed"}' ;;
+        esac
+        ;;
+    *) exit 1 ;;
+esac
