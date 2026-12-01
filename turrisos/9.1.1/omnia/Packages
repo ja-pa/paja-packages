@@ -1,0 +1,246 @@
+Package: luci-app-tbot-wrt
+Version: 0.1.1-r1
+Depends: libc, luci-base, tbot-wrt-admin
+Source: /source/openwrt/feed/luci-app-tbot-wrt
+SourceName: luci-app-tbot-wrt
+License: MIT
+Section: luci
+SourceDateEpoch: 1785280487
+URL: https://github.com/ja-pa/tbot-wrt
+Maintainer: ja-pa <20402413+ja-pa@users.noreply.github.com>
+Architecture: all
+Installed-Size: 40960
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: ebce1944d406d3801b1fba931a3b727a
+Description:  LuCI configuration for Telegram bot
+Filename: luci-app-tbot-wrt_0.1.1-r1_all.ipk
+Size: 9963
+SHA256sum: ce47ba4fae7780749009aebd8fc1cb861b738f6e58ff6e65607e39db2d6c2aae
+SHA256Sum: ce47ba4fae7780749009aebd8fc1cb861b738f6e58ff6e65607e39db2d6c2aae
+
+Package: mediawrt
+Version: 0.2.0-r1
+Depends: libc, python3, python3-ctypes, python3-sqlite3
+Source: /repo/mediawrt
+SourceName: mediawrt
+License: MIT
+LicenseFiles: LICENSE THIRD_PARTY.md
+Section: multimedia
+SourceDateEpoch: 1785280487
+URL: https://github.com/ja-pa/mediawrt
+Architecture: all
+Installed-Size: 1638400
+LinkSignature: 3d86d26552627225eb688b1a4676341f
+FilesSignature: 4f47e98b2388928a251af51d9bb51665
+Description:  MediaWrt web media library
+Filename: mediawrt_0.2.0-r1_all.ipk
+Size: 1315316
+SHA256sum: 499990b1c908ba8ecd2dd3581b4223bd1c098b8bffb77bc0e67b6c5cbe49c092
+SHA256Sum: 499990b1c908ba8ecd2dd3581b4223bd1c098b8bffb77bc0e67b6c5cbe49c092
+
+Package: minion-openwrt
+Version: 3008.3-r10
+Depends: salt-minion (= 3008.3-r10), minion-opkg (= 3008.3-r10), minion-uci (= 3008.3-r10), minion-service (= 3008.3-r10), libc, salt-minion, minion-opkg, minion-uci, minion-service
+Source: /source/openwrt/feed/python-salt
+SourceName: python-salt
+License: Apache-2.0
+LicenseFiles: LICENSE
+Section: admin
+SourceDateEpoch: 1785280487
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 10240
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: d41d8cd98f00b204e9800998ecf8427e
+Description:  Installs the Salt minion and all OpenWrt integrations: opkg package
+ management, UCI configuration, and procd service management.
+Filename: minion-openwrt_3008.3-r10_arm_cortex-a9_vfpv3-d16.ipk
+Size: 964
+SHA256sum: f60f5346f84b95fd20648cac616670e01239d41b0b224811e493d2173984b225
+SHA256Sum: f60f5346f84b95fd20648cac616670e01239d41b0b224811e493d2173984b225
+
+Package: minion-opkg
+Version: 3008.3-r10
+Depends: salt-minion (= 3008.3-r10), python3-salt (= 3008.3-r10), libc, salt-minion, python3-salt, opkg
+Source: /source/openwrt/feed/python-salt
+SourceName: python-salt
+License: Apache-2.0
+LicenseFiles: LICENSE
+Section: admin
+SourceDateEpoch: 1785280487
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 30720
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: e7bb422e9264745b50083e1f10b7cc5d
+Description:  OpenWrt opkg provider for Salt package management functions and states.
+ Supports managing router packages through the Salt minion.
+Filename: minion-opkg_3008.3-r10_arm_cortex-a9_vfpv3-d16.ipk
+Size: 10279
+SHA256sum: a3983a3cff96dca5d93bf4ae5dcdd28b4af4d40c036390c788b953f54b1aa4b1
+SHA256Sum: a3983a3cff96dca5d93bf4ae5dcdd28b4af4d40c036390c788b953f54b1aa4b1
+
+Package: minion-service
+Version: 3008.3-r10
+Depends: procd, ubus, salt-minion (= 3008.3-r10), python3-salt (= 3008.3-r10), libc, salt-minion, python3-salt
+Source: /source/openwrt/feed/python-salt
+SourceName: python-salt
+License: Apache-2.0
+LicenseFiles: LICENSE
+Section: admin
+SourceDateEpoch: 1785280487
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 30720
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: 02110bc1da3d6b9bacd0a15ae01afb41
+Description:  OpenWrt service provider for Salt using procd and ubus.
+ Supports Salt service management functions and states.
+Filename: minion-service_3008.3-r10_arm_cortex-a9_vfpv3-d16.ipk
+Size: 7535
+SHA256sum: 131c825709afdfc4313ca125607623d1aef94b2cc3f634ff9ae599a378f973ae
+SHA256Sum: 131c825709afdfc4313ca125607623d1aef94b2cc3f634ff9ae599a378f973ae
+
+Package: minion-uci
+Version: 3008.3-r10
+Depends: salt-minion (= 3008.3-r10), python3-salt (= 3008.3-r10), libc, salt-minion, python3-salt, uci
+Source: /source/openwrt/feed/python-salt
+SourceName: python-salt
+License: Apache-2.0
+LicenseFiles: LICENSE
+Section: admin
+SourceDateEpoch: 1785280487
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 61440
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: b975b87e199963e5699cbec14f8e7b9e
+Description:  Salt execution modules and states for OpenWrt UCI configuration.
+ Includes UCI operations and declarative wrt_config states with automatic
+ commit support.
+Filename: minion-uci_3008.3-r10_arm_cortex-a9_vfpv3-d16.ipk
+Size: 23245
+SHA256sum: 83d8ff2b1cc1053f57af0ec8cab13fb8bfa7ef07817aeeda35f967cdd51faece
+SHA256Sum: 83d8ff2b1cc1053f57af0ec8cab13fb8bfa7ef07817aeeda35f967cdd51faece
+
+Package: pauseproxy
+Version: 0.1.0-r7
+Depends: libc, ca-bundle
+Source: /pauseproxy-feed/pauseproxy
+SourceName: pauseproxy
+License: MIT BSD-2-Clause BSD-3-Clause Apache-2.0
+LicenseFiles: LICENSE THIRD_PARTY_NOTICES.txt
+Section: net
+SourceDateEpoch: 1785280487
+URL: https://github.com/ja-pa/PauseProxy
+Maintainer: ja-pa <20402413+ja-pa@users.noreply.github.com>
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 10280960
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: 23d2a870b0d4d33b2d8a9dc06473a12f
+Description:  Selective HTTPS proxy with per-user browsing budgets and a web interface.
+ Configure JSON, bootstrap the CA, then enable the service in UCI.
+Filename: pauseproxy_0.1.0-r7_arm_cortex-a9_vfpv3-d16.ipk
+Size: 3993174
+SHA256sum: 23cfea3bc2e1418650aa791576de614503d397892b780c55f3533cffdee3fbc6
+SHA256Sum: 23cfea3bc2e1418650aa791576de614503d397892b780c55f3533cffdee3fbc6
+
+Package: python3-looseversion
+Version: 1.3.0-r1
+Depends: libc, python3-light
+Source: /source/openwrt/feed/python-looseversion
+SourceName: python-looseversion
+License: PSF-2.0
+LicenseFiles: LICENSE
+Section: lang
+SourceDateEpoch: 1785280487
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 30720
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: cc0424b819e6e4c7ca00969254a7da4b
+Description:  Loose version comparison
+Filename: python3-looseversion_1.3.0-r1_arm_cortex-a9_vfpv3-d16.ipk
+Size: 7585
+SHA256sum: b20d2a2264e1f1bc6cc3f6301de8dbe508c14b28cba3db47199e8d5c1fbcf39e
+SHA256Sum: b20d2a2264e1f1bc6cc3f6301de8dbe508c14b28cba3db47199e8d5c1fbcf39e
+
+Package: python3-salt
+Version: 3008.3-r10
+Depends: libc, python3, python3-looseversion, python3-packaging, python3-tornado, python3-msgpack, python3-jinja2, python3-yaml, python3-distro, python3-cryptography, python3-requests, python3-dateutil, python3-psutil, python3-jmespath
+Source: /source/openwrt/feed/python-salt
+SourceName: python-salt
+License: Apache-2.0
+LicenseFiles: LICENSE
+Section: lang
+SourceDateEpoch: 1785280487
+URL: https://saltproject.io
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 16670720
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: 1ce618ae73be54dddb2fdd9699dd8692
+Description:  Shared Python runtime for the Salt minion with TCP transport support.
+ Provides the Salt libraries used by the minion and OpenWrt add-ons.
+Filename: python3-salt_3008.3-r10_arm_cortex-a9_vfpv3-d16.ipk
+Size: 5917188
+SHA256sum: 64b7976a034bb635d8421b1384c54dec880edeed3c45be678a56124c1a32e096
+SHA256Sum: 64b7976a034bb635d8421b1384c54dec880edeed3c45be678a56124c1a32e096
+
+Package: salt-minion
+Version: 3008.3-r10
+Depends: libc, python3-salt
+Source: /source/openwrt/feed/python-salt
+SourceName: python-salt
+License: Apache-2.0
+LicenseFiles: LICENSE
+Section: admin
+SourceDateEpoch: 1785280487
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 20480
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: 4d9b77906548eacb8f1aec5ce3af4314
+Description:  Salt minion for remote execution and configuration management on OpenWrt.
+ Includes salt-minion, salt-call, and a procd init script.
+ Requires a Salt master configured for TCP transport.
+Filename: salt-minion_3008.3-r10_arm_cortex-a9_vfpv3-d16.ipk
+Size: 1916
+SHA256sum: 88583518118a20ec2efd1789dce6f1889f1d05402156c237ff94e756bc8d276f
+SHA256Sum: 88583518118a20ec2efd1789dce6f1889f1d05402156c237ff94e756bc8d276f
+
+Package: tbot-wrt-admin
+Version: 0.1.1-r1
+Depends: libc, tbot-wrt, rpcd, ubus, libstdcpp, libcurl
+Source: /source/openwrt/feed/tbot-wrt
+SourceName: tbot-wrt
+License: MIT Apache-2.0
+LicenseFiles: LICENSE third_party/tiny2fa/LICENSE third_party/tiny2fa/include/google_pam/LICENSE third_party/qrcodegen/LICENSE.txt
+Section: utils
+SourceDateEpoch: 1785280487
+URL: https://github.com/ja-pa/tbot-wrt
+Maintainer: ja-pa <20402413+ja-pa@users.noreply.github.com>
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 256000
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: 2a4d247da0a5569da6d97617fb1ac331
+Description:  Administration backend for tbot-wrt
+Filename: tbot-wrt-admin_0.1.1-r1_arm_cortex-a9_vfpv3-d16.ipk
+Size: 114094
+SHA256sum: 9d2065f90f614b2f112a4df42eeb40917d8ae862ef6f91ead8562bf262f97bc4
+SHA256Sum: 9d2065f90f614b2f112a4df42eeb40917d8ae862ef6f91ead8562bf262f97bc4
+
+Package: tbot-wrt
+Version: 0.1.1-r1
+Depends: libc, libcurl, libstdcpp, jshn, ubus, libmicrohttpd-no-ssl
+Source: /source/openwrt/feed/tbot-wrt
+SourceName: tbot-wrt
+License: MIT Apache-2.0
+LicenseFiles: LICENSE third_party/tiny2fa/LICENSE third_party/tiny2fa/include/google_pam/LICENSE third_party/qrcodegen/LICENSE.txt
+Section: utils
+SourceDateEpoch: 1785280487
+URL: https://github.com/ja-pa/tbot-wrt
+Maintainer: ja-pa <20402413+ja-pa@users.noreply.github.com>
+Architecture: arm_cortex-a9_vfpv3-d16
+Installed-Size: 296960
+LinkSignature: d41d8cd98f00b204e9800998ecf8427e
+FilesSignature: 14cc7e0606016ec600ac4d827e38d32f
+Description:  Telegram bot with router status commands, notifications and optional administration.
+Filename: tbot-wrt_0.1.1-r1_arm_cortex-a9_vfpv3-d16.ipk
+Size: 124376
+SHA256sum: d9a6337e813dbb045b48fa15b449b40e0ed6b40229aec091eb654c2ffe0e3052
+SHA256Sum: d9a6337e813dbb045b48fa15b449b40e0ed6b40229aec091eb654c2ffe0e3052
+
