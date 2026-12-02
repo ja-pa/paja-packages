@@ -13,7 +13,9 @@ sed -i -e 's@https://openwrt.turris.cz/openwrt/openwrt.git@https://github.com/op
        "$build/scripts/build-sdk-omnia.sh"
 for recipe in python-salt python-looseversion python-importlib-metadata python-zipp; do
     # --delete also honors deletions of patches or package files in this feed.
-    rsync -a --delete "$repo/$recipe/" "$build/openwrt/feed/$recipe/"
+    source_dir=$recipe
+    [[ $recipe != python-salt ]] || source_dir=saltstack
+    rsync -a --delete "$repo/$source_dir/" "$build/openwrt/feed/$recipe/"
 done
 cp "$repo/ci/omnia-rust.mk" "$build/openwrt/feed/rust/Makefile"
 mkdir -p "$repo/out"

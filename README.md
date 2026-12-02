@@ -2,12 +2,12 @@
 
 An OpenWrt source feed for MediaWrt, PauseProxy, Salt and tbot. The GitHub Pages workflow builds a signed binary feed for **Turris Omnia running Turris OS 9.1.1** (`mvebu/cortexa9`, `arm_cortex-a9_vfpv3-d16`, IPK). For stock OpenWrt or another firmware release, use the source feed with the matching build tree or SDK.
 
-| Project | Installable packages | Recipe source |
+| Feed recipe | Installable packages | Upstream project |
 | --- | --- | --- |
-| MediaWrt | `mediawrt` | [MediaWrt 0.2.0](https://github.com/ja-pa/mediawrt/tree/22886d7d678b8124b404e50c63eb1b4dabe902f4) |
-| PauseProxy | `pauseproxy` | [PauseProxy-wrt](https://github.com/ja-pa/PauseProxy-wrt/tree/87dcd44a496dd211fdd663e95abbcc59cc34fe56/openwrt/feed) |
-| Salt | `salt-minion`, `python3-salt`, `minion-opkg`, `minion-uci`, `minion-service`, `minion-openwrt`, `python3-looseversion` | [saltstack-wrt](https://github.com/ja-pa/saltstack-wrt/tree/8946bf074c155bfb83fb5ea8965b6513cddd8d7a/openwrt/feed) |
-| tbot | `tbot-wrt`, `tbot-wrt-admin`, `luci-app-tbot-wrt` | [tbot-wrt](https://github.com/ja-pa/tbot-wrt/tree/8ab7c2e887fe842de0d1da981e67f5419dadb5d5/openwrt/feed) |
+| [mediawrt/Makefile](mediawrt/Makefile) | `mediawrt` | [MediaWrt 0.2.0](https://github.com/ja-pa/mediawrt/tree/22886d7d678b8124b404e50c63eb1b4dabe902f4) |
+| [pauseproxy/Makefile](pauseproxy/Makefile) | `pauseproxy` | [PauseProxy-wrt](https://github.com/ja-pa/PauseProxy-wrt/tree/87dcd44a496dd211fdd663e95abbcc59cc34fe56/openwrt/feed) |
+| [saltstack/Makefile](saltstack/Makefile) | `salt-minion`, `python3-salt`, `minion-opkg`, `minion-uci`, `minion-service`, `minion-openwrt`, `python3-looseversion` | [saltstack-wrt](https://github.com/ja-pa/saltstack-wrt/tree/8946bf074c155bfb83fb5ea8965b6513cddd8d7a/openwrt/feed) |
+| [tbot/Makefile](tbot/Makefile) | `tbot-wrt`, `tbot-wrt-admin`, `luci-app-tbot-wrt` | [tbot-wrt](https://github.com/ja-pa/tbot-wrt/tree/8ab7c2e887fe842de0d1da981e67f5419dadb5d5/openwrt/feed) |
 
 ## Install on Turris Omnia
 
@@ -18,7 +18,7 @@ cat /etc/turris-version
 opkg print-architecture
 ```
 
-For 9.1.1 with `arm_cortex-a9_vfpv3-d16`, download the feed key and compare its fingerprint with the one supplied by the feed maintainer.
+For 9.1.1 with `arm_cortex-a9_vfpv3-d16`, download the feed key and verify that its fingerprint is `b3490f39e9ce4f24`.
 
 ```sh
 base=https://ja-pa.github.io/paja-packages

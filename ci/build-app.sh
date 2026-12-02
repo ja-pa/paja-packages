@@ -55,7 +55,11 @@ case "$app" in
 esac
 # Expose only this job's recipes. This avoids selecting Salt's SDK backports.
 mkdir local-feed
-for recipe in "${recipes[@]}"; do ln -s "$repo/$recipe" "local-feed/$recipe"; done
+for recipe in "${recipes[@]}"; do
+    source_dir=$recipe
+    [[ $recipe != tbot-wrt ]] || source_dir=tbot
+    ln -s "$repo/$source_dir" "local-feed/$recipe"
+done
 echo "src-link paja $PWD/local-feed" >> feeds.conf
 ./scripts/feeds update -a
 ./scripts/feeds install -p base openssl zlib ca-certificates
