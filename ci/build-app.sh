@@ -58,7 +58,7 @@ mkdir local-feed
 for recipe in "${recipes[@]}"; do
     source_dir=$recipe
     [[ $recipe != tbot-wrt ]] || source_dir=tbot
-    ln -s "$repo/$source_dir" "local-feed/$recipe"
+    ln -s "$repo/packages/$source_dir" "local-feed/$recipe"
 done
 echo "src-link paja $PWD/local-feed" >> feeds.conf
 ./scripts/feeds update -a

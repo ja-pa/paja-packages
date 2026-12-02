@@ -4,10 +4,10 @@ An OpenWrt source feed for MediaWrt, PauseProxy, Salt and tbot. The GitHub Pages
 
 | Feed recipe | Installable packages | Upstream project |
 | --- | --- | --- |
-| [mediawrt/Makefile](mediawrt/Makefile) | `mediawrt` | [MediaWrt 0.2.0](https://github.com/ja-pa/mediawrt/tree/22886d7d678b8124b404e50c63eb1b4dabe902f4) |
-| [pauseproxy/Makefile](pauseproxy/Makefile) | `pauseproxy` | [PauseProxy-wrt](https://github.com/ja-pa/PauseProxy-wrt/tree/87dcd44a496dd211fdd663e95abbcc59cc34fe56/openwrt/feed) |
-| [saltstack/Makefile](saltstack/Makefile) | `salt-minion`, `python3-salt`, `minion-opkg`, `minion-uci`, `minion-service`, `minion-openwrt`, `python3-looseversion` | [saltstack-wrt](https://github.com/ja-pa/saltstack-wrt/tree/8946bf074c155bfb83fb5ea8965b6513cddd8d7a/openwrt/feed) |
-| [tbot/Makefile](tbot/Makefile) | `tbot-wrt`, `tbot-wrt-admin`, `luci-app-tbot-wrt` | [tbot-wrt](https://github.com/ja-pa/tbot-wrt/tree/8ab7c2e887fe842de0d1da981e67f5419dadb5d5/openwrt/feed) |
+| [packages/mediawrt/Makefile](packages/mediawrt/Makefile) | `mediawrt` | [MediaWrt 0.2.0](https://github.com/ja-pa/mediawrt/tree/22886d7d678b8124b404e50c63eb1b4dabe902f4) |
+| [packages/pauseproxy/Makefile](packages/pauseproxy/Makefile) | `pauseproxy` | [PauseProxy-wrt](https://github.com/ja-pa/PauseProxy-wrt/tree/87dcd44a496dd211fdd663e95abbcc59cc34fe56/openwrt/feed) |
+| [packages/saltstack/Makefile](packages/saltstack/Makefile) | `salt-minion`, `python3-salt`, `minion-opkg`, `minion-uci`, `minion-service`, `minion-openwrt`, `python3-looseversion` | [saltstack-wrt](https://github.com/ja-pa/saltstack-wrt/tree/8946bf074c155bfb83fb5ea8965b6513cddd8d7a/openwrt/feed) |
+| [packages/tbot/Makefile](packages/tbot/Makefile) | `tbot-wrt`, `tbot-wrt-admin`, `luci-app-tbot-wrt` | [tbot-wrt](https://github.com/ja-pa/tbot-wrt/tree/8ab7c2e887fe842de0d1da981e67f5419dadb5d5/openwrt/feed) |
 
 ## Install on Turris Omnia
 
@@ -83,6 +83,6 @@ The deployed [feed homepage](https://ja-pa.github.io/paja-packages/) links to th
 
 ## Maintain the feed
 
-Each top-level package directory contains an OpenWrt Makefile and its installation files or patches. Update the source pin and hash when upgrading an application, or bump `PKG_RELEASE` when changing its packaging. Salt builds with its pinned upstream Omnia SDK helper and this repository's recipes. Only the local runtime packages enter the published feed.
+Each recipe directory under `packages/` contains an OpenWrt Makefile and its installation files or patches. Update the source pin and hash when upgrading an application, or bump `PKG_RELEASE` when changing its packaging. Salt builds with its pinned upstream Omnia SDK helper and this repository's recipes. Only the local runtime packages enter the published feed.
 
 To reproduce the CI build on x86-64 Ubuntu 24.04, install the prerequisites listed in [the workflow](.github/workflows/feed.yml) and Docker for the Salt builder. Run `./build.sh` as a regular user to build all four projects, or select one with a command such as `./build.sh pauseproxy`. Use `./build.sh --help` for the project names. The IPKs land in `out/`. Run `python3 ci/index.py out site` with a fresh staging directory to generate the repository. When adding a package, include its build output in `ci/index.py` and the matching build job.

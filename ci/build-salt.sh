@@ -15,7 +15,7 @@ for recipe in python-salt python-looseversion python-importlib-metadata python-z
     # --delete also honors deletions of patches or package files in this feed.
     source_dir=$recipe
     [[ $recipe != python-salt ]] || source_dir=saltstack
-    rsync -a --delete "$repo/$source_dir/" "$build/openwrt/feed/$recipe/"
+    rsync -a --delete "$repo/packages/$source_dir/" "$build/openwrt/feed/$recipe/"
 done
 cp "$repo/ci/omnia-rust.mk" "$build/openwrt/feed/rust/Makefile"
 mkdir -p "$repo/out"
